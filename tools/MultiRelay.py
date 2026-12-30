@@ -546,7 +546,7 @@ def RunShellCmd(data, s, clientIP, Target, Username, Domain):
         return False
 
     if data[8:10] == b'\x73\x5e':
-        print("[+] Relay failed, NO_LOGON_SERVER returned. Credentials are probably good, but the PDC is either offline or inexistant.\n")
+        print("[+] Relay failed, NO_LOGON_SERVER returned. Credentials are probably good, but the PDC is either offline or inexistent.\n")
         del ShellOpen[:]
         return False
 
@@ -578,7 +578,7 @@ def RunShellCmd(data, s, clientIP, Target, Username, Domain):
         del ShellOpen[:]
         return False
 
-    ## Tree Connect on C$ is successfull.
+    ## Tree Connect on C$ is successful.
     if data[8:10] == b'\x75\x00':
         if Pivoting[0] == "1":
             pass
@@ -803,7 +803,7 @@ def RunShellCmd(data, s, clientIP, Target, Username, Domain):
         if data is None:
             print("\033[1;31m\nSomething went wrong, the server dropped the connection.\nMake sure (\\Windows\\Temp\\) is clean on the server\033[0m\n")
 
-        if data[8:10] == b"\x2d\x34":#We confirmed with OpenAndX that no file remains after the execution of the last command. We send a tree connect IPC and land at the begining of the command loop.
+        if data[8:10] == b"\x2d\x34":#We confirmed with OpenAndX that no file remains after the execution of the last command. We send a tree connect IPC and land at the beginning of the command loop.
             head = SMBHeader(cmd="\x75",flag1="\x18", flag2="\x07\xc8",mid="\x04\x00",pid=data[30:32].decode('latin-1'),uid=data[32:34].decode('latin-1'),tid=data[28:30].decode('latin-1'))
             t = SMBTreeConnectData(Path="\\\\"+Target[0]+"\\IPC$")#
             t.calculate()

@@ -96,7 +96,7 @@ class ProxySock:
 
 	def connect(self, address) :
 
-		# Store the real remote adress
+		# Store the real remote address
 		self.host, self.port = address
 	   
 		# Try to connect to the proxy 

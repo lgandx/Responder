@@ -108,7 +108,7 @@ class Proxy_Auth(BaseRequestHandler):
 			Challenge = RandomChallenge()
 			while True:
 				self.request.settimeout(3)
-				remaining = 10*1024*1024 #setting max recieve size
+				remaining = 10*1024*1024 #setting max receive size
 				data = ''
 				while True:
 					buff = ''
@@ -117,7 +117,7 @@ class Proxy_Auth(BaseRequestHandler):
 						break
 					data += buff
 					remaining -= len(buff)
-					#check if we recieved the full header
+					#check if we received the full header
 					if data.find('\r\n\r\n') != -1: 
 						#we did, now to check if there was anything else in the request besides the header
 						if data.find('Content-Length') == -1:

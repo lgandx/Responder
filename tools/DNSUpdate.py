@@ -124,7 +124,7 @@ else:
     print("Choose one of the three actions")
     sys.exit(1)
 
-#inital connection
+#initial connection
 dnserver = ldap3.Server(args.DNS, get_info=ldap3.ALL)
 print('Connecting to host...')
 con = ldap3.Connection(dnserver, user=args.user, password=args.password, authentication=ldap3.NTLM)

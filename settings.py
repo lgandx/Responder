@@ -51,7 +51,7 @@ class Settings:
 				# whether the client arrives over IPv4 or a dual-stack socket.
 				if l.lower().startswith('::ffff:') and '.' in l:
 					l = l[len('::ffff:'):]
-				if ':' in l: #For IPv6 addresses, similar to the IPv4 version below but hex and pads :'s to expand shortend addresses
+				if ':' in l: #For IPv6 addresses, similar to the IPv4 version below but hex and pads :'s to expand shortened addresses
 					while l.count(':') < 7:
 						pos = l.find('::')
 						if pos == -1:

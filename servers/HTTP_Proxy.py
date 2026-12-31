@@ -220,9 +220,9 @@ class HTTP_Proxy(BaseHTTPServer.BaseHTTPRequestHandler):
 			host_port = netloc, 80
 		try: soc.connect(host_port)
 		except socket.error as arg:
-			try: msg = arg[1]
-			except: msg = arg
-			self.send_error(404, msg)
+			msg = getattr(arg, 'strerror', None) or str(arg)
+			code = 504 if isinstance(arg, socket.timeout) else 502
+			self.send_error(code, msg)
 			return 0
 		return 1
 
